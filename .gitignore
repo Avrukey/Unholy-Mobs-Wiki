@@ -1,0 +1,19 @@
+# Keep local editor files and preview caches out of the documentation.
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+node_modules/
+.env
+.env.*
+
+# Game projects and local play data
+*.jar
+*.class
+*.java
+*.log
+*.zip
+.gradle/
+build/
+run/
+saves/

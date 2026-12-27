@@ -1,0 +1,31 @@
+# Mob variants and stats
+
+An Unholy mob keeps its original species. An Insane zombie and an Insane skeleton share a variant, but each starts with its own base stats.
+
+## Default modifiers
+
+| Variant | Spawn roll | Max health | Damage | Movement speed | Attack speed |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Insane | 1% | ×2 | ×2 | ×1.3 | ×1.5 |
+| Extreme | 0.2% | ×4 | ×3 | ×1.6 | ×2 |
+| Grandpa | 0.04% | ×8 | ×4 | ×2 | ×4 |
+| Silent | 0.008% | ×16 | ×6 | ×2.5 | ×6 |
+
+For a mob with 20 base HP, those health multipliers give **40**, **80**, **160** and **320** HP respectively.
+
+The game checks eligible spawns in the order shown and stops at the first successful roll. Setting Insane to 100% prevents later variants from getting a roll. Night events can temporarily increase the chances.
+
+## Defenses
+
+| Variant | Armor and toughness bonus each | Knockback resistance bonus | Resistance | Regeneration |
+| --- | ---: | ---: | ---: | ---: |
+| Insane | +4 | +0.25 | I | I |
+| Extreme | +8 | +0.50 | II | I |
+| Grandpa | +12 | +0.75 | III | I |
+| Silent | +16 | +1.00 | IV | II |
+
+Silent mobs can teleport, turn invisible and suppress sounds. Watch the ground for the particle aura if you lose sight of one.
+
+## Creepers
+
+Unholy Creepers are charged by default. Their configured explosion radii increase from **4** for Insane to **7** for Extreme, **10** for Grandpa and **13** for Silent. Leave extra room when retreating.

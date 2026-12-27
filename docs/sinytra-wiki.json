@@ -1,0 +1,10 @@
+{
+  "schema": "1",
+  "id": "unholy-mobs",
+  "modid": "unholy_mobs",
+  "platforms": {
+    "curseforge": "unholy-mobs",
+    "modrinth": "unholy-mobs"
+  },
+  "owners": ["avrukey"]
+}

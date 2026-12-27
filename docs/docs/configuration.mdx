@@ -1,0 +1,42 @@
+# Configuration and commands
+
+## Change the health bar
+
+Open **Mods → Unholy Mobs → Config** to show or hide the target health bar, toggle the variant name or switch between exact HP and a percentage. These preferences belong to each player and live in `config/unholy_mobs-client.toml`.
+
+## Adjust gameplay
+
+Use `config/unholy_mobs-common.toml` in your single-player instance or on the multiplayer server. Back up the file before editing it. Restart the instance or server after making changes.
+
+| Section | Settings |
+| --- | --- |
+| `[general]` | Natural spawns, eligible entities and dimensions |
+| `[coreConversion]` | Passive creatures, Core consumption and changing variants |
+| `[variants.insane]` and other variants | Base chances, combat stats and effects |
+| `[loot]` and its variant sections | Extra drops, quantities and loot rolls |
+| `[unholyNight]` and `[silentNight]` | Event chances, sleep and announcements |
+| `[unholyBlades]` | Held effects and damage bonuses |
+| `[particles]` | Particle count, timing and view distance |
+
+## Set a chance for the current world
+
+With administrator permissions, use `/unholy_spawn_chance` for `Insane`, `Extreme`, `Grandpa` or `Silent`. Use `/unholy_event_chance` for `Unholy_night` or `Silent_night`.
+
+Read the current chance with `get`, set a percentage with `set`, scale the current value with `multiply_times`, or restore the configured default with `reset`.
+
+```text
+/unholy_spawn_chance Insane get
+/unholy_spawn_chance Insane set 4 percent
+/unholy_spawn_chance Insane multiply_times 2
+/unholy_spawn_chance Insane reset
+```
+
+This changes the Insane roll to 4%, doubles it to 8%, then restores the configured default. World overrides survive a restart.
+
+```text
+/unholy_event_chance Silent_night get
+/unholy_event_chance Silent_night set 5 percent
+/unholy_event_chance Silent_night reset
+```
+
+Changing an event chance affects the next roll at nightfall. To try the 5% setting, wait for that roll before running the reset command.
