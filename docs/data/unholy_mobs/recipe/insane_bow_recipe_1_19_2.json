@@ -1,0 +1,13 @@
+{
+  "type": "unholy_mobs:smithing_1_19_2",
+  "input": {
+    "base": "minecraft:bow",
+    "addition": "unholy_mobs:insane_core"
+  },
+  "output": {
+    "result": {
+      "id": "unholy_mobs:insane_bow",
+      "count": 1
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "unholy_mobs:smithing_1_19_2",
+  "input": {
+    "base": "unholy_mobs:insanity_breaker",
+    "addition": "unholy_mobs:extreme_core"
+  },
+  "output": {
+    "result": {
+      "id": "unholy_mobs:extremeness_blade",
+      "count": 1
+    }
+  }
+}

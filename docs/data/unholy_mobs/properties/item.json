@@ -1,0 +1,66 @@
+{
+  "unholy_mobs:insane_core": {
+    "stack_size": 64,
+    "rarity": "uncommon"
+  },
+  "unholy_mobs:extreme_core": {
+    "stack_size": 64,
+    "rarity": "uncommon"
+  },
+  "unholy_mobs:grandpa_core": {
+    "stack_size": 64,
+    "rarity": "rare"
+  },
+  "unholy_mobs:silent_core": {
+    "stack_size": 64,
+    "rarity": "epic"
+  },
+  "unholy_mobs:insanity_breaker": {
+    "stack_size": 1,
+    "rarity": "common",
+    "durability": 2113,
+    "attack_speed": 1.6,
+    "enchantability": 15
+  },
+  "unholy_mobs:extremeness_blade": {
+    "stack_size": 1,
+    "rarity": "common",
+    "durability": 3126,
+    "attack_speed": 1.7,
+    "enchantability": 15
+  },
+  "unholy_mobs:elder_madness": {
+    "stack_size": 1,
+    "rarity": "common",
+    "durability": 4239,
+    "attack_speed": 1.8,
+    "enchantability": 15
+  },
+  "unholy_mobs:hushed_blade": {
+    "stack_size": 1,
+    "rarity": "common",
+    "durability": 5552,
+    "attack_speed": 1.9,
+    "enchantability": 15
+  },
+  "unholy_mobs:insane_bow": {
+    "stack_size": 1,
+    "rarity": "common",
+    "durability": 412
+  },
+  "unholy_mobs:extreme_bow": {
+    "stack_size": 1,
+    "rarity": "common",
+    "durability": 624
+  },
+  "unholy_mobs:grandpa_bow": {
+    "stack_size": 1,
+    "rarity": "common",
+    "durability": 836
+  },
+  "unholy_mobs:silent_bow": {
+    "stack_size": 1,
+    "rarity": "common",
+    "durability": 1048
+  }
+}

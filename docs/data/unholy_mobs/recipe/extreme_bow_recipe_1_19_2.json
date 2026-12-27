@@ -1,0 +1,13 @@
+{
+  "type": "unholy_mobs:smithing_1_19_2",
+  "input": {
+    "base": "unholy_mobs:insane_bow",
+    "addition": "unholy_mobs:extreme_core"
+  },
+  "output": {
+    "result": {
+      "id": "unholy_mobs:extreme_bow",
+      "count": 1
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "unholy_mobs:smithing_1_19_2",
+  "input": {
+    "base": "unholy_mobs:extremeness_blade",
+    "addition": "unholy_mobs:grandpa_core"
+  },
+  "output": {
+    "result": {
+      "id": "unholy_mobs:elder_madness",
+      "count": 1
+    }
+  }
+}

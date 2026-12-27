@@ -1,0 +1,16 @@
+{
+  "item.unholy_mobs.insane_core": "Insane Core",
+  "item.unholy_mobs.extreme_core": "Extreme Core",
+  "item.unholy_mobs.grandpa_core": "Grandpa Core",
+  "item.unholy_mobs.silent_core": "Silent Core",
+  "item.unholy_mobs.insanity_breaker": "Netherite Insanity Breaker",
+  "item.unholy_mobs.extremeness_blade": "Netherite Extremeness Blade",
+  "item.unholy_mobs.elder_madness": "Netherite Elder Madness",
+  "item.unholy_mobs.hushed_blade": "Netherite Hushed Blade",
+  "item.unholy_mobs.insane_bow": "Bow of Insanity",
+  "item.unholy_mobs.extreme_bow": "Extremeness Bow",
+  "item.unholy_mobs.grandpa_bow": "Grandpa's Bow",
+  "item.unholy_mobs.silent_bow": "Silenced Bow",
+  "recipe_type.unholy_mobs.smithing_1_19_2": "Smithing (1.19.2)",
+  "recipe_type.unholy_mobs.smithing_1_20_1_21": "Smithing (1.20.1 and 1.21.1)"
+}

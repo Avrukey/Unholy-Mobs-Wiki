@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " aa",
+    "aba",
+    "aa "
+  ],
+  "key": {
+    "a": {
+      "item": "unholy_mobs:insane_core"
+    },
+    "b": {
+      "item": "minecraft:blaze_powder"
+    }
+  },
+  "result": {
+    "id": "unholy_mobs:extreme_core",
+    "count": 1
+  }
+}

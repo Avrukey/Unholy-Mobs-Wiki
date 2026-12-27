@@ -1,0 +1,14 @@
+{
+  "type": "unholy_mobs:smithing_1_20_1_21",
+  "input": {
+    "template": "unholy_mobs:silent_core",
+    "base": "unholy_mobs:elder_madness",
+    "addition": "unholy_mobs:silent_core"
+  },
+  "output": {
+    "result": {
+      "id": "unholy_mobs:hushed_blade",
+      "count": 1
+    }
+  }
+}

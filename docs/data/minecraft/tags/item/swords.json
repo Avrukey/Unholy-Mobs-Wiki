@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "unholy_mobs:insanity_breaker",
+    "unholy_mobs:elder_madness",
+    "unholy_mobs:extremeness_blade",
+    "unholy_mobs:hushed_blade"
+  ]
+}

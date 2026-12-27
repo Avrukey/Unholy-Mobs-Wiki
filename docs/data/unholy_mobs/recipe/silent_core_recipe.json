@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " aa",
+    "aba",
+    "aa "
+  ],
+  "key": {
+    "a": {
+      "item": "unholy_mobs:grandpa_core"
+    },
+    "b": {
+      "item": "minecraft:sculk_catalyst"
+    }
+  },
+  "result": {
+    "id": "unholy_mobs:silent_core",
+    "count": 1
+  }
+}

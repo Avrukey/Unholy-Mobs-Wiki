@@ -1,0 +1,13 @@
+{
+  "type": "unholy_mobs:smithing_1_19_2",
+  "input": {
+    "base": "minecraft:netherite_sword",
+    "addition": "unholy_mobs:insane_core"
+  },
+  "output": {
+    "result": {
+      "id": "unholy_mobs:insanity_breaker",
+      "count": 1
+    }
+  }
+}

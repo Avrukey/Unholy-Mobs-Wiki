@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="56" viewBox="0 0 260 56" shape-rendering="crispEdges">
+  <rect width="260" height="56" fill="#c6c6c6"/>
+  <path fill="#fff" d="M0 0h260v2H2v54H0z"/>
+  <path fill="#555" d="M258 2h2v54H2v-2h256z"/>
+  <!-- 32 px slots: Core, weapon, Core, result. -->
+  <path fill="#fff" d="M8 10h36v36H8zM72 10h36v36H72zM136 10h36v36h-36zM214 8h40v40h-40z"/>
+  <path fill="#373737" d="M8 10h36v2H10v34H8zM72 10h36v2H74v34H72zM136 10h36v2h-34v34h-2zM214 8h40v2h-38v38h-2z"/>
+  <path fill="#8b8b8b" d="M10 12h32v32H10zM74 12h32v32H74zM138 12h32v32h-32zM216 10h36v36h-36z"/>
+  <path fill="#555" d="M56 20h4v6h6v4h-6v6h-4v-6h-6v-4h6zM120 20h4v6h6v4h-6v6h-4v-6h-6v-4h6zM178 24h18v-6l12 10-12 10v-6h-18z"/>
+</svg>

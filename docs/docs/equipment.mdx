@@ -4,62 +4,101 @@
 
 Right-click an eligible mob, including passive creatures, to apply the Core's variant. In Survival, only a successful conversion consumes a Core. Existing variants cannot be replaced by default.
 
-| Core | Crafting table recipe |
-| --- | --- |
-| Insane Core | [Mob drops only]($rewards) |
-| Extreme Core | 6 Insane Cores + 1 Blaze Powder |
-| Grandpa Core | 6 Extreme Cores + 1 Echo Shard |
-| Silent Core | 6 Grandpa Cores + 1 Sculk Catalyst |
+![](@unholy_mobs:item/insane_core){item} [Insane Core](@unholy_mobs:insane_core) — [mob drops only]($rewards).
 
-**Crafting grid** — C = previous Core, X = center ingredient, – = empty.
+### Crafting table · All versions
 
-```text
-– C C
-C X C
-C C –
-```
+![](@unholy_mobs:item/extreme_core){item} [Extreme Core](@unholy_mobs:extreme_core) — 6 × ![](@unholy_mobs:item/insane_core){item} [Insane Core](@unholy_mobs:insane_core) + ![](@minecraft:blaze_powder){item} Blaze Powder
+
+<ProjectRecipe id="unholy_mobs:extreme_core_recipe" />
+
+![](@unholy_mobs:item/grandpa_core){item} [Grandpa Core](@unholy_mobs:grandpa_core) — 6 × ![](@unholy_mobs:item/extreme_core){item} [Extreme Core](@unholy_mobs:extreme_core) + ![](@minecraft:echo_shard){item} Echo Shard
+
+<ProjectRecipe id="unholy_mobs:grandpa_core_recipe" />
+
+![](@unholy_mobs:item/silent_core){item} [Silent Core](@unholy_mobs:silent_core) — 6 × ![](@unholy_mobs:item/grandpa_core){item} [Grandpa Core](@unholy_mobs:grandpa_core) + ![](@minecraft:sculk_catalyst){item} Sculk Catalyst
+
+<ProjectRecipe id="unholy_mobs:silent_core_recipe" />
 
 ## How do I upgrade a weapon?
 
-Use a smithing table. Each upgrade requires the previous weapon.
+Use a ![](@minecraft:smithing_table){item} smithing table. Start with a ![](@minecraft:netherite_sword){item} Netherite Sword or a ![](@minecraft:bow){item} Bow. Each upgrade uses the previous weapon.
 
-| Minecraft | Slots from left to right |
-| --- | --- |
-| 1.19.2 | Weapon + Core |
-| 1.20.1 and 1.21.1 | Core + Weapon + identical Core |
-
-| Core | Sword upgrade | Bow upgrade |
-| --- | --- | --- |
-| Insane | Netherite Sword → Insanity Breaker | Bow → Bow of Insanity |
-| Extreme | Insanity Breaker → Extremeness Blade | Bow of Insanity → Extremeness Bow |
-| Grandpa | Extremeness Blade → Elder Madness | Extremeness Bow → Grandpa's Bow |
-| Silent | Elder Madness → Hushed Blade | Grandpa's Bow → Silenced Bow |
+- **1.19.2:** One Core per upgrade.
+- **1.20.1 and 1.21.1:** Two matching Cores per upgrade.
 
 ## Unholy Blades
 
 | Blade | Attack damage | Attack speed | Durability | vs. Unholy | Main-hand effects |
 | --- | ---: | ---: | ---: | ---: | --- |
-| Netherite Insanity Breaker | 9.5 | 1.6 | 2,113 | +50% | Strength I |
-| Netherite Extremeness Blade | 11 | 1.7 | 3,126 | +100% | Strength I |
-| Netherite Elder Madness | 13 | 1.8 | 4,239 | +200% | Strength I |
-| Netherite Hushed Blade | 16 | 1.9 | 5,552 | +400% | Strength I, Haste I |
+| ![](@unholy_mobs:item/insanity_breaker){item} [Netherite Insanity Breaker](@unholy_mobs:insanity_breaker) | 9.5 | 1.6 | 2,113 | +50% | Strength I |
+| ![](@unholy_mobs:item/extremeness_blade){item} [Netherite Extremeness Blade](@unholy_mobs:extremeness_blade) | 11 | 1.7 | 3,126 | +100% | Strength I |
+| ![](@unholy_mobs:item/elder_madness){item} [Netherite Elder Madness](@unholy_mobs:elder_madness) | 13 | 1.8 | 4,239 | +200% | Strength I |
+| ![](@unholy_mobs:item/hushed_blade){item} [Netherite Hushed Blade](@unholy_mobs:hushed_blade) | 16 | 1.9 | 5,552 | +400% | Strength I, Haste I |
 
 Attack damage and speed exclude effects and enchantments. In 1.2.1, blade durability was 2,100 / 3,100 / 4,200 / 5,500 respectively.
+
+### Blade smithing · 1.20.1 and 1.21.1
+
+<ProjectRecipe id="unholy_mobs:insanity_breaker_recipe" />
+
+<ProjectRecipe id="unholy_mobs:extremeness_blade_recipe" />
+
+<ProjectRecipe id="unholy_mobs:elder_madness_recipe" />
+
+<ProjectRecipe id="unholy_mobs:hushed_blade_recipe" />
+
+### Blade smithing · 1.19.2
+
+<ProjectRecipe id="unholy_mobs:insanity_breaker_recipe_1_19_2" />
+
+<ProjectRecipe id="unholy_mobs:extremeness_blade_recipe_1_19_2" />
+
+<ProjectRecipe id="unholy_mobs:elder_madness_recipe_1_19_2" />
+
+<ProjectRecipe id="unholy_mobs:hushed_blade_recipe_1_19_2" />
 
 ## Unholy Bows (1.2.2)
 
 | Bow | Pull speed | Durability | vs. Unholy |
 | --- | ---: | ---: | ---: |
-| Bow of Insanity | +15% | 412 | +50% |
-| Extremeness Bow | +30% | 624 | +100% |
-| Grandpa's Bow | +45% | 836 | +200% |
-| Silenced Bow | +60% | 1,048 | +400% |
+| ![](@unholy_mobs:item/insane_bow){item} [Bow of Insanity](@unholy_mobs:insane_bow) | +15% | 412 | +50% |
+| ![](@unholy_mobs:item/extreme_bow){item} [Extremeness Bow](@unholy_mobs:extreme_bow) | +30% | 624 | +100% |
+| ![](@unholy_mobs:item/grandpa_bow){item} [Grandpa's Bow](@unholy_mobs:grandpa_bow) | +45% | 836 | +200% |
+| ![](@unholy_mobs:item/silent_bow){item} [Silenced Bow](@unholy_mobs:silent_bow) | +60% | 1,048 | +400% |
 
 All four bows can hit Endermen and armored Withers. Fully drawn shots leave a colored trail.
 
+### Bow smithing · 1.20.1 and 1.21.1
+
+<ProjectRecipe id="unholy_mobs:insane_bow_recipe" />
+
+<ProjectRecipe id="unholy_mobs:extreme_bow_recipe" />
+
+<ProjectRecipe id="unholy_mobs:grandpa_bow_recipe" />
+
+<ProjectRecipe id="unholy_mobs:silent_bow_recipe" />
+
+### Bow smithing · 1.19.2
+
+<ProjectRecipe id="unholy_mobs:insane_bow_recipe_1_19_2" />
+
+<ProjectRecipe id="unholy_mobs:extreme_bow_recipe_1_19_2" />
+
+<ProjectRecipe id="unholy_mobs:grandpa_bow_recipe_1_19_2" />
+
+<ProjectRecipe id="unholy_mobs:silent_bow_recipe_1_19_2" />
+
 ## How do I get Unholy Buster? (1.2.2)
 
-Buy the enchanted book from a librarian, fish it up or find it in treasure loot. It cannot appear at the enchanting table.
+Buy the ![](@minecraft:enchanted_book){item} enchanted book from a librarian, fish it up or find it in treasure loot. It cannot appear at the enchanting table.
 
-- **Effect:** ×2 final damage against Unholy mobs, after weapon bonuses. Max level I.
-- **Anvil:** Sword, axe, pickaxe, shovel, hoe, shears or bow on the left, enchanted book on the right.
+**Effect:** ×2 final damage against Unholy mobs, after weapon bonuses. Max level I.
+
+### Anvil
+
+Tools and swords can be made of any material.
+
+| Left slot (choose one) | Right slot |
+| --- | --- |
+| ![](@minecraft:netherite_sword){item} Sword, ![](@minecraft:netherite_axe){item} axe, ![](@minecraft:netherite_pickaxe){item} pickaxe, ![](@minecraft:netherite_shovel){item} shovel, ![](@minecraft:netherite_hoe){item} hoe, ![](@minecraft:shears){item} shears, ![](@minecraft:bow){item} bow | ![](@minecraft:enchanted_book){item} Unholy Buster I |

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " aa",
+    "aba",
+    "aa "
+  ],
+  "key": {
+    "a": {
+      "item": "unholy_mobs:extreme_core"
+    },
+    "b": {
+      "item": "minecraft:echo_shard"
+    }
+  },
+  "result": {
+    "id": "unholy_mobs:grandpa_core",
+    "count": 1
+  }
+}

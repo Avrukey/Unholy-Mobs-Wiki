@@ -1,0 +1,19 @@
+{
+  "background": "unholy_mobs:gui/smithing_1_19_2.svg",
+  "input_slots": {
+    "base": {
+      "x": 10,
+      "y": 12
+    },
+    "addition": {
+      "x": 74,
+      "y": 12
+    }
+  },
+  "output_slots": {
+    "result": {
+      "x": 154,
+      "y": 12
+    }
+  }
+}

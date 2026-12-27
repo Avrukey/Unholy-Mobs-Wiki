@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "unholy_mobs:insane_bow",
+    "unholy_mobs:extreme_bow",
+    "unholy_mobs:grandpa_bow",
+    "unholy_mobs:silent_bow"
+  ]
+}

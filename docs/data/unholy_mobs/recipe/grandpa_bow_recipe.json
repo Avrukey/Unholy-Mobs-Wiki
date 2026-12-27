@@ -1,0 +1,14 @@
+{
+  "type": "unholy_mobs:smithing_1_20_1_21",
+  "input": {
+    "template": "unholy_mobs:grandpa_core",
+    "base": "unholy_mobs:extreme_bow",
+    "addition": "unholy_mobs:grandpa_core"
+  },
+  "output": {
+    "result": {
+      "id": "unholy_mobs:grandpa_bow",
+      "count": 1
+    }
+  }
+}
