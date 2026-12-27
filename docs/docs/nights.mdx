@@ -1,18 +1,23 @@
 # Night events
 
-At nightfall, the game rolls once for a special night. Watch chat for the announcement. If an event starts, beds cannot skip the night until sunrise under default settings.
+## Why can't I sleep?
 
-| Event | Default roll | What changes |
+Both events block sleep until sunrise. The game checks once per night, from tick 13,000 until tick 23,000.
+
+| Event | Default roll | Spawn multiplier |
 | --- | ---: | --- |
-| Unholy Night | 1% | All four variant spawn rolls increase tenfold. |
-| Silent Night | 0.1% | The Silent spawn roll increases by a factor of 400. |
+| Unholy Night | 1% | ×10 for all variants |
+| Silent Night | 0.1% | ×400 for Silent only |
 
-**Silent Night takes priority.** The two events never stack. Sunrise ends the event and restores the normal spawn chances.
+**Silent Night takes priority.** The two events never stack.
 
-## What the multipliers mean
+## How do spawn rolls change?
 
-During Unholy Night the default Insane roll rises from 1% to 10%. During Silent Night the default Silent roll rises from 0.008% to 3.2%. Earlier variant rolls can still succeed first.
+| Variant | Normal | Unholy Night | Silent Night |
+| --- | ---: | ---: | ---: |
+| Insane | 1% | 10% | 1% |
+| Extreme | 0.2% | 2% | 0.2% |
+| Grandpa | 0.04% | 0.4% | 0.04% |
+| Silent | 0.008% | 0.08% | 3.2% |
 
-The multipliers affect new spawns. A zombie already walking toward you keeps its current stats when night falls.
-
-See [Configuration and commands]($configuration) to adjust how often these events happen.
+To allow sleep, set `blockSleeping = false` under `[unholyNight]` or `[silentNight]` in the [gameplay config]($configuration).

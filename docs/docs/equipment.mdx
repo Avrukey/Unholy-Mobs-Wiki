@@ -1,43 +1,65 @@
-# Cores and blades
+# Equipment and recipes
 
-Defeating an Unholy mob can give you a Core of its variant. You can spend it on a weapon upgrade or use it on a creature. If you want a stronger blade, save your first Insane Core for the smithing table.
+## Variant Cores
 
-## Transform a creature
+Right-click an eligible mob, including passive creatures, to apply the Core's variant. In Survival, only a successful conversion consumes a Core. Existing variants cannot be replaced by default.
 
-Hold a Core and right-click an eligible creature. An Insane Core creates an Insane variant, an Extreme Core creates an Extreme variant, and the same rule applies to Grandpa and Silent.
+| Core | Crafting table recipe |
+| --- | --- |
+| Insane Core | [Mob drops only]($rewards) |
+| Extreme Core | 6 Insane Cores + 1 Blaze Powder |
+| Grandpa Core | 6 Extreme Cores + 1 Echo Shard |
+| Silent Core | 6 Grandpa Cores + 1 Sculk Catalyst |
 
-By default, you can transform passive creatures. A creature that already has a variant keeps it. In Survival, a successful transformation costs one Core. Failed attempts and Creative mode leave the stack unchanged.
+**Crafting grid** — C = previous Core, X = center ingredient, – = empty.
 
-## Craft a higher tier
+```text
+– C C
+C X C
+C C –
+```
 
-Place six Cores of the previous tier around the center ingredient in a crafting table. Leave the top-left and bottom-right slots empty.
+## How do I upgrade a weapon?
 
-| Result | Six matching Cores | Center ingredient |
+Use a smithing table. Each upgrade requires the previous weapon.
+
+| Minecraft | Slots from left to right |
+| --- | --- |
+| 1.19.2 | Weapon + Core |
+| 1.20.1 and 1.21.1 | Core + Weapon + identical Core |
+
+| Core | Sword upgrade | Bow upgrade |
 | --- | --- | --- |
-| Extreme Core | Insane | Blaze Powder |
-| Grandpa Core | Extreme | Echo Shard |
-| Silent Core | Grandpa | Sculk Catalyst |
+| Insane | Netherite Sword → Insanity Breaker | Bow → Bow of Insanity |
+| Extreme | Insanity Breaker → Extremeness Blade | Bow of Insanity → Extremeness Bow |
+| Grandpa | Extremeness Blade → Elder Madness | Extremeness Bow → Grandpa's Bow |
+| Silent | Elder Madness → Hushed Blade | Grandpa's Bow → Silenced Bow |
 
-For example, the Extreme Core recipe looks like this.
+## Unholy Blades
 
-| Left | Middle | Right |
-| --- | --- | --- |
-| Empty | Insane Core | Insane Core |
-| Insane Core | Blaze Powder | Insane Core |
-| Insane Core | Insane Core | Empty |
+| Blade | Attack damage | Attack speed | Durability | vs. Unholy | Main-hand effects |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Netherite Insanity Breaker | 9.5 | 1.6 | 2,113 | +50% | Strength I |
+| Netherite Extremeness Blade | 11 | 1.7 | 3,126 | +100% | Strength I |
+| Netherite Elder Madness | 13 | 1.8 | 4,239 | +200% | Strength I |
+| Netherite Hushed Blade | 16 | 1.9 | 5,552 | +400% | Strength I, Haste I |
 
-## Upgrade a Netherite Sword
+Attack damage and speed exclude effects and enchantments. In 1.2.1, blade durability was 2,100 / 3,100 / 4,200 / 5,500 respectively.
 
-Use a smithing table. Each row starts with the weapon from the previous row, beginning with a vanilla Netherite Sword.
+## Unholy Bows (1.2.2)
 
-- **Minecraft 1.19.2** — Place the weapon in the first slot and one Core in the second.
-- **Minecraft 1.20.1 and 1.21.1** — Place one Core in the template slot, the weapon in the middle and a second matching Core in the addition slot.
+| Bow | Pull speed | Durability | vs. Unholy |
+| --- | ---: | ---: | ---: |
+| Bow of Insanity | +15% | 412 | +50% |
+| Extremeness Bow | +30% | 624 | +100% |
+| Grandpa's Bow | +45% | 836 | +200% |
+| Silenced Bow | +60% | 1,048 | +400% |
 
-| Core | Result | Bonus against Unholy mobs | Main hand effects |
-| --- | --- | ---: | --- |
-| Insane | Netherite Insanity Breaker | +50% | Strength I |
-| Extreme | Netherite Extremeness Blade | +100% | Strength I |
-| Grandpa | Netherite Elder Madness | +200% | Strength I |
-| Silent | Netherite Hushed Blade | +400% | Strength I, Haste I |
+All four bows can hit Endermen and armored Withers. Fully drawn shots leave a colored trail.
 
-The damage bonus applies only to Unholy targets. The held effects refresh while the blade is in your main hand, even outside combat.
+## How do I get Unholy Buster? (1.2.2)
+
+Buy the enchanted book from a librarian, fish it up or find it in treasure loot. It cannot appear at the enchanting table.
+
+- **Effect:** ×2 final damage against Unholy mobs, after weapon bonuses. Max level I.
+- **Anvil:** Sword, axe, pickaxe, shovel, hoe, shears or bow on the left, enchanted book on the right.

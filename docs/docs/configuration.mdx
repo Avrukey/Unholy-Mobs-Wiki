@@ -1,42 +1,299 @@
 # Configuration and commands
 
-## Change the health bar
+## Which file do I edit?
 
-Open **Mods → Unholy Mobs → Config** to show or hide the target health bar, toggle the variant name or switch between exact HP and a percentage. These preferences belong to each player and live in `config/unholy_mobs-client.toml`.
-
-## Adjust gameplay
-
-Use `config/unholy_mobs-common.toml` in your single-player instance or on the multiplayer server. Back up the file before editing it. Restart the instance or server after making changes.
-
-| Section | Settings |
+| File | Applies to |
 | --- | --- |
-| `[general]` | Natural spawns, eligible entities and dimensions |
-| `[coreConversion]` | Passive creatures, Core consumption and changing variants |
-| `[variants.insane]` and other variants | Base chances, combat stats and effects |
-| `[loot]` and its variant sections | Extra drops, quantities and loot rolls |
-| `[unholyNight]` and `[silentNight]` | Event chances, sleep and announcements |
-| `[unholyBlades]` | Held effects and damage bonuses |
-| `[particles]` | Particle count, timing and view distance |
+| `config/unholy_mobs-client.toml` | Your health bar. Also available in **Mods → Unholy Mobs → Config**. |
+| `config/unholy_mobs-common.toml` | Gameplay. Edit the server's file in multiplayer, or your local file in single-player. |
 
-## Set a chance for the current world
+Tables show defaults. Time is in ticks (20 = 1 second), distance in blocks. Effect level `0` disables the effect, `1` means level I.
 
-With administrator permissions, use `/unholy_spawn_chance` for `Insane`, `Extreme`, `Grandpa` or `Silent`. Use `/unholy_event_chance` for `Unholy_night` or `Silent_night`.
+## How do I change spawn or event chances?
 
-Read the current chance with `get`, set a percentage with `set`, scale the current value with `multiply_times`, or restore the configured default with `reset`.
+Use operator level 4 or the server console. Commands save the base chance in the current world.
+
+| Command | Target |
+| --- | --- |
+| `/unholy_spawn_chance` | `Insane`, `Extreme`, `Grandpa`, `Silent` |
+| `/unholy_event_chance` | `Unholy_night`, `Silent_night` |
+
+| Action | Result |
+| --- | --- |
+| `get` | Show the saved chance before night multipliers. |
+| `set 4 percent` | Set the chance to 4% (0–100). |
+| `multiply_times 2` | Double the current chance, capped at 100%. |
+| `reset` | Use the current config default for this target. |
 
 ```text
-/unholy_spawn_chance Insane get
 /unholy_spawn_chance Insane set 4 percent
-/unholy_spawn_chance Insane multiply_times 2
-/unholy_spawn_chance Insane reset
-```
-
-This changes the Insane roll to 4%, doubles it to 8%, then restores the configured default. World overrides survive a restart.
-
-```text
-/unholy_event_chance Silent_night get
-/unholy_event_chance Silent_night set 5 percent
+/unholy_spawn_chance Insane get
+/unholy_event_chance Silent_night multiply_times 2
 /unholy_event_chance Silent_night reset
 ```
 
-Changing an event chance affects the next roll at nightfall. To try the 5% setting, wait for that roll before running the reset command.
+**Why didn't my config change an existing world?** Saved spawn chances persist until changed or reset. Event chances follow new config defaults only if they still match the old defaults. Changes apply at the next roll.
+
+**Why won't a higher variant spawn?** Spawn rolls stop at the first success: Insane → Extreme → Grandpa → Silent. Setting Insane to 100% blocks the other three.
+
+## How do I change the health bar?
+
+`[targetHealthBar]`
+
+| Key | Default | Effect |
+| --- | --- | --- |
+| `enabled` | true | Show the bar when aiming at an Unholy mob. |
+| `showVariantName` | true | Include the variant name. |
+| `showHealthAsPercentage` | false | Show a percentage instead of current / max HP. |
+
+## How do I exclude a mob or dimension?
+
+Use exact IDs in `[general]`. An empty whitelist allows all eligible entries. Blacklists take priority. These filters also apply to Cores.
+
+```toml
+[general]
+entityBlacklist = ["minecraft:creeper"]
+dimensionWhitelist = ["minecraft:overworld", "minecraft:the_nether"]
+```
+
+`[general]`
+
+| Key | Default | Effect |
+| --- | --- | --- |
+| `naturalUnholyMobs` | true | Allow natural variants. |
+| `allowUnholyWither` | true | Allow Withers to become Unholy. |
+| `preventSelfDamage` | true | Block damage from the mob’s own attacks. |
+| `preventUnholyFriendlyFire` | false | Block damage between Unholy mobs. |
+| `shortenInvulnerabilityFrames` | true | Shorten damage immunity after an Unholy hit. |
+| `globalMaxHealthLimit` | `65536.0` | Global HP cap. Keeps higher existing limits. Restart required. |
+| `entityWhitelist` | `[]` | Allow only listed mobs. |
+| `entityBlacklist` | `[]` | Exclude listed mobs. |
+| `dimensionWhitelist` | `[]` | Allow only listed dimensions. |
+| `dimensionBlacklist` | `[]` | Exclude listed dimensions. |
+
+## How do I restrict Core use?
+
+`[coreConversion]`
+
+| Key | Default | Effect |
+| --- | --- | --- |
+| `enabled` | true | Enable right-click conversion. |
+| `allowPassiveCreatures` | true | Allow eligible passive creatures. |
+| `consumeCoreInSurvival` | true | Consume one Core on success. |
+| `allowChangingExistingVariant` | false | Let a different Core replace the current variant. |
+| `entityWhitelist` | `[]` | Further restrict which mobs accept Cores. |
+| `entityBlacklist` | `[]` | Block Core use on listed mobs. |
+
+## How do I change variant stats?
+
+Replace `insane` in each section name with `extreme`, `grandpa` or `silent`. For example, edit `[variants.grandpa.passiveEffects]` to change Grandpa's regeneration.
+
+`[variants.insane]`
+
+| Key | Insane | Extreme | Grandpa | Silent | Effect |
+| --- | --- | --- | --- | --- | --- |
+| `enabled` | true | true | true | true | Allow natural spawns and Core conversion. |
+| `naturalSpawnChancePercent` | 1.0 | 0.2 | 0.04 | 0.008 | Base roll (%) for new worlds and resets. |
+| `healthMultiplier` | 2.0 | 4.0 | 8.0 | 16.0 | Max HP multiplier. |
+| `movementSpeedMultiplier` | 1.3 | 1.6 | 2.0 | 2.5 | Movement speed multiplier. |
+| `armorBonus` | 4.0 | 8.0 | 12.0 | 16.0 | Added armor. |
+| `armorToughnessBonus` | 4.0 | 8.0 | 12.0 | 16.0 | Added armor toughness. |
+| `knockbackResistanceBonus` | 0.25 | 0.5 | 0.75 | 1.0 | Added resistance, 0–1. |
+| `stepHeightBonus` | 1.0 | 1.0 | 2.0 | 2.0 | Extra step height. Creepers get +1. |
+| `damageMultiplier` | 2.0 | 3.0 | 4.0 | 6.0 | Melee damage multiplier. |
+| `projectileDamageMultiplier` | 2.0 | 3.0 | 4.0 | 6.0 | Projectile damage multiplier. |
+| `attackSpeedMultiplier` | 1.5 | 2.0 | 4.0 | 6.0 | Attack rate multiplier for supported attacks. |
+| `currentHealthDamagePercent` | 1.0 | 2.0 | 3.0 | 4.0 | Extra damage as % of current target HP. |
+
+### Passive effects
+
+`[variants.insane.passiveEffects]`
+
+| Key | Insane | Extreme | Grandpa | Silent | Effect |
+| --- | --- | --- | --- | --- | --- |
+| `fireResistanceLevel` | 1 | 1 | 1 | 1 | Fire Resistance. |
+| `waterBreathingLevel` | 1 | 1 | 1 | 1 | Water Breathing. |
+| `dolphinsGraceLevel` | 2 | 2 | 2 | 2 | Dolphin's Grace. |
+| `resistanceLevel` | 1 | 2 | 3 | 4 | Resistance. |
+| `regenerationLevel` | 1 | 1 | 1 | 2 | Regeneration. |
+
+### On-hit effects
+
+Each variant uses its own [effect combinations]($variants). Raising an unused level does not add a new effect. Only Silent uses the explosion settings.
+
+`[variants.insane.attackEffects]`
+
+| Key | Insane | Extreme | Grandpa | Silent | Effect |
+| --- | --- | --- | --- | --- | --- |
+| `chancePercent` | 25.0 | 35.0 | 35.0 | 35.0 | Chance per hit to roll a debuff (%). |
+| `minDuration` | 60 | 80 | 100 | 100 | Shortest normal debuff. |
+| `maxDuration` | 200 | 300 | 320 | 400 | Longest debuff. |
+| `slownessLevel` | 1 | 1 | 1 | 1 | Slowness (0 or 1). |
+| `weaknessLevel` | 1 | 1 | 1 | 1 | Weakness. |
+| `miningFatigueLevel` | 0 | 0 | 4 | 6 | Mining Fatigue. |
+| `poisonLevel` | 1 | 2 | 4 | 5 | Poison. |
+| `nauseaLevel` | 0 | 0 | 0 | 6 | Nausea. |
+| `nauseaMinDuration` | 20 | 20 | 20 | 20 | Shortest Nausea effect. |
+| `witherLevel` | 0 | 0 | 0 | 5 | Wither. |
+| `explosionEnabled` | false | false | false | true | Allow explosions on hit. |
+| `explosionChancePercent` | 0.0 | 0.0 | 0.0 | 3.0 | Independent explosion chance (%). |
+| `explosionRadius` | 5.0 | 5.0 | 5.0 | 5.0 | Explosion power. No block damage. |
+
+### Teleportation, invisibility and sound
+
+Only Silent uses these settings. The other variants ignore their `teleport` and `silentDetails` sections.
+
+`[variants.silent.teleport]`
+
+| Key | Insane | Extreme | Grandpa | Silent | Effect |
+| --- | --- | --- | --- | --- | --- |
+| `enabled` | false | false | false | true | Teleport to a living target. |
+| `chancePercentPerTick` | 0.2 | 0.2 | 0.2 | 0.2 | Teleport chance per eligible tick (%). |
+| `cooldown` | 100 | 100 | 100 | 100 | Minimum time between teleports. |
+| `maximumTargetRange` | 64.0 | 64.0 | 64.0 | 64.0 | Maximum distance to the target. |
+
+`[variants.silent.silentDetails]`
+
+| Key | Insane | Extreme | Grandpa | Silent | Effect |
+| --- | --- | --- | --- | --- | --- |
+| `invisibilityEnabled` | false | false | false | true | Allow temporary invisibility. |
+| `invisibilityChancePercentPerTick` | 0.1 | 0.1 | 0.1 | 0.1 | Invisibility chance per eligible tick (%). |
+| `invisibilityMinDuration` | 20 | 20 | 20 | 20 | Shortest invisibility. |
+| `invisibilityMaxDuration` | 160 | 160 | 160 | 160 | Longest invisibility. |
+| `stopSounds` | false | false | false | true | Stop sounds for nearby players. |
+| `stopSoundInterval` | 10 | 10 | 10 | 10 | Time between sound stops. |
+| `stopSoundRange` | 20.0 | 20.0 | 20.0 | 20.0 | Sound suppression range. |
+
+### Creepers
+
+`[variants.insane.creeper]`
+
+| Key | Insane | Extreme | Grandpa | Silent | Effect |
+| --- | --- | --- | --- | --- | --- |
+| `powered` | true | true | true | true | Charged Creeper. |
+| `fuse` | 20 | 20 | 20 | 20 | Fuse time. |
+| `explosionRadius` | 4 | 7 | 10 | 13 | Base explosion radius. |
+| `speedLevel` | 3 | 4 | 5 | 6 | Speed effect level. |
+
+## How do I change drops and XP?
+
+For extra items, enable both `dropCustomItems` and the matching loot section. To disable only bonus XP, set `dropExtraXp = false`.
+
+`[variants.insane.rewards]`
+
+| Key | Default | Effect |
+| --- | --- | --- |
+| `dropCustomItems` | true | Allow extra items. |
+| `dropExtraXp` | true | Allow extra XP. |
+| `extraXpMultiplier` | 1.0 | Multiplier per XP orb. |
+
+`[loot]`
+
+| Key | Default | Effect |
+| --- | --- | --- |
+| `enabled` | true | Enable bonus items and XP for all variants. |
+| `requirePlayerKiller` | false | Require a player kill, overriding environmental drops. |
+| `dropFromEnvironmentalDeath` | false | Allow rewards without a living killer. |
+| `insaneCoreDrops` | true | Allow Insane Core drops. |
+| `extremeCoreDrops` | true | Allow Extreme Core drops. |
+| `grandpaCoreDrops` | true | Allow Grandpa Core drops. |
+| `silentCoreDrops` | true | Allow Silent Core drops. |
+
+The same keys apply to `[loot.insane]`, `[loot.extreme]`, `[loot.grandpa]` and `[loot.silent]`.
+
+`[loot.insane]`
+
+| Key | Default | Effect |
+| --- | --- | --- |
+| `enabled` | true | Enable extra items for this variant. Does not affect XP. |
+| `quantityMultiplier` | 1.0 | Scale each stack. Fractional items roll separately. |
+| `chanceMultiplier` | 1.0 | Number of full loot table rolls. |
+
+**How do I double Silent drops?** In `[loot.silent]`, set `quantityMultiplier = 2.0` to double each stack. For two independent [loot table]($rewards) rolls instead, set `chanceMultiplier = 2.0`. A value of `1.5` gives one roll plus a 50% chance of a second.
+
+## How do I allow sleep during an event?
+
+Set `blockSleeping = false` for the event you want to change.
+
+`[unholyNight]` and `[silentNight]`
+
+| Key | Unholy | Silent | Effect |
+| --- | --- | --- | --- |
+| `enabled` | true | true | Allow the event. |
+| `defaultChancePercent` | 1.0 | 0.1 | Base chance per night (%). |
+| `spawnChanceMultiplier` | 10.0 | 400.0 | All variants on Unholy Night, Silent only on Silent Night. |
+| `blockSleeping` | true | true | Prevent sleeping. |
+| `showStartMessage` | true | true | Announce the start in chat. |
+| `showEndMessage` | true | true | Announce the end in chat. |
+| `priorityOverUnholyNight` | — | true | Check Silent Night first. |
+
+## How do I change weapon bonuses?
+
+Damage bonuses apply only against Unholy mobs.
+
+`[unholyBlades]`
+
+| Key | Default | Effect |
+| --- | --- | --- |
+| `heldEffectsEnabled` | true | Enable main-hand effects. |
+| `heldEffectDuration` | 50 | Duration per refresh. |
+| `strengthLevel` | 1 | Strength for all four blades. |
+| `hushedBladeHasteLevel` | 1 | Extra Haste for Hushed Blade. |
+| `insanityBreakerDamageBonusPercent` | 50.0 | Insanity Breaker bonus (%). |
+| `extremenessBladeDamageBonusPercent` | 100.0 | Extremeness Blade bonus (%). |
+| `elderMadnessDamageBonusPercent` | 200.0 | Elder Madness bonus (%). |
+| `hushedBladeDamageBonusPercent` | 400.0 | Hushed Blade bonus (%). |
+
+### Bows (1.2.2)
+
+Pull speed `1.0` is vanilla. A multiplier of `1.15` means +15% draw speed.
+
+`[unholyBows]`
+
+| Key | Default | Effect |
+| --- | --- | --- |
+| `insaneBowDamageBonusPercent` | 50.0 | Bow of Insanity bonus (%). |
+| `extremeBowDamageBonusPercent` | 100.0 | Extremeness Bow bonus (%). |
+| `grandpaBowDamageBonusPercent` | 200.0 | Grandpa's Bow bonus (%). |
+| `silentBowDamageBonusPercent` | 400.0 | Silenced Bow bonus (%). |
+| `insaneBowPullSpeedMultiplier` | 1.15 | Bow of Insanity draw speed. |
+| `extremeBowPullSpeedMultiplier` | 1.3 | Extremeness Bow draw speed. |
+| `grandpaBowPullSpeedMultiplier` | 1.45 | Grandpa's Bow draw speed. |
+| `silentBowPullSpeedMultiplier` | 1.6 | Silenced Bow draw speed. |
+| `bypassProjectileImmunity` | true | Allow arrows to bypass projectile immunity. |
+| `projectileImmunityBypassDamageMultiplier` | 1.0 | Damage multiplier for bypass hits. |
+| `projectileImmunityBypassEntities` | `"minecraft:enderman,minecraft:wither"` | Comma-separated entity IDs. Withers only during their armored phase. |
+| `replaceCriticalParticles` | true | Replace critical arrow particles with colored dust. |
+| `trailParticleCount` | 4 | Particles per trail update. |
+| `trailParticleTickInterval` | 1 | Time between trail updates. |
+| `trailParticleScale` | 0.65 | Dust size. |
+| `insaneTrailColor` | `"FF5555"` | Insane RGB hex. |
+| `extremeTrailColor` | `"AA0000"` | Extreme RGB hex. |
+| `grandpaTrailColor` | `"7A4611"` | Grandpa RGB hex. |
+| `silentTrailColor` | `"9A12DE"` | Silent RGB hex. |
+
+### Unholy Buster (1.2.2)
+
+`[unholyBuster]`
+
+| Key | Default | Effect |
+| --- | --- | --- |
+| `treasureSourcesEnabled` | true | Allow new books from trading, fishing and treasure loot. |
+| `damageMultiplier` | 2.0 | Final damage multiplier against Unholy mobs. |
+
+## How do I reduce particles?
+
+Increase `particleTickInterval` to `2` to show particles every other tick, or set `auraEnabled = false` to hide only the ring.
+
+`[particles]`
+
+| Key | Default | Effect |
+| --- | --- | --- |
+| `enabled` | true | Enable mob particles. |
+| `auraEnabled` | true | Enable the ring at the feet. |
+| `auraParticleCount` | 3 | Aura particles per update. |
+| `bodyParticleCount` | 2 | Body particles per update. |
+| `particleTickInterval` | 1 | Time between updates. |
+| `particleViewDistance` | 32.0 | Maximum viewing distance. |
+
+For arrow trails, use `replaceCriticalParticles` under `[unholyBows]`.

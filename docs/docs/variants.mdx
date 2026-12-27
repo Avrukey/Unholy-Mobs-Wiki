@@ -1,7 +1,5 @@
 # Mob variants and stats
 
-An Unholy mob keeps its original species. An Insane zombie and an Insane skeleton share a variant, but each starts with its own base stats.
-
 ## Default modifiers
 
 | Variant | Spawn roll | Max health | Damage | Movement speed | Attack speed |
@@ -10,10 +8,6 @@ An Unholy mob keeps its original species. An Insane zombie and an Insane skeleto
 | Extreme | 0.2% | ×4 | ×3 | ×1.6 | ×2 |
 | Grandpa | 0.04% | ×8 | ×4 | ×2 | ×4 |
 | Silent | 0.008% | ×16 | ×6 | ×2.5 | ×6 |
-
-For a mob with 20 base HP, those health multipliers give **40**, **80**, **160** and **320** HP respectively.
-
-The game checks eligible spawns in the order shown and stops at the first successful roll. Setting Insane to 100% prevents later variants from getting a roll. Night events can temporarily increase the chances.
 
 ## Defenses
 
@@ -24,8 +18,46 @@ The game checks eligible spawns in the order shown and stops at the first succes
 | Grandpa | +12 | +0.75 | III | I |
 | Silent | +16 | +1.00 | IV | II |
 
-Silent mobs can teleport, turn invisible and suppress sounds. Watch the ground for the particle aura if you lose sight of one.
+All variants have Fire Resistance I, Water Breathing I and Dolphin's Grace II.
+
+## What can a hit do?
+
+| Variant | Extra damage based on target's current HP | Debuff chance | Duration |
+| --- | ---: | ---: | ---: |
+| Insane | 1% | 25% | 3–10 s |
+| Extreme | 2% | 35% | 4–15 s |
+| Grandpa | 3% | 35% | 5–16 s |
+| Silent | 4% | 35% | 5–20 s |
+
+**Chance per hit** for each outcome. Paired effects apply together.
+
+| Effect | Insane | Extreme | Grandpa | Silent |
+| --- | ---: | ---: | ---: | ---: |
+| Slowness I | 8.25% | 11.55% | 11.55% | 8.75% |
+| Weakness I alone | 8.25% | 11.55% | — | — |
+| Weakness I + Mining Fatigue | — | — | 11.55% (IV) | 8.75% (VI) |
+| Poison alone | 8.5% (I) | 11.9% (II) | 11.9% (IV) | — |
+| Poison V + Nausea VI | — | — | — | 8.75% |
+| Wither V | — | — | — | 8.75% |
+
+Nausea lasts 1–20 s. The HP bonus is part of the hit and can be reduced by damage protection.
+
+## Silent abilities
+
+| Ability | Default |
+| --- | --- |
+| Teleport to target | 0.2% per tick within 64 blocks, 5 s cooldown |
+| Invisibility | 0.1% per tick for 1–8 s |
+| Sound suppression | Every 0.5 s within 20 blocks |
+| On-hit explosion | Separate 3% chance, power 5, no block damage |
 
 ## Creepers
 
-Unholy Creepers are charged by default. Their configured explosion radii increase from **4** for Insane to **7** for Extreme, **10** for Grandpa and **13** for Silent. Leave extra room when retreating.
+Unholy Creepers are charged by default and have a 1-second fuse.
+
+| Variant | Configured explosion radius | Speed effect |
+| --- | ---: | ---: |
+| Insane | 4 | III |
+| Extreme | 7 | IV |
+| Grandpa | 10 | V |
+| Silent | 13 | VI |
